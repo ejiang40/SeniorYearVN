@@ -159,8 +159,9 @@ style say_dialogue:
     xsize gui.dialogue_width
     ypos gui.dialogue_ypos
 
+    line_spacing gui.dialogue_line_spacing
     adjust_spacing False
-
+    
 ## Input screen ################################################################
 ##
 ## This screen is used to display renpy.input. The prompt parameter is used to

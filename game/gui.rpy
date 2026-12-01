@@ -66,10 +66,10 @@ define gui.name_text_font = "DejaVuSans.ttf"
 define gui.interface_text_font = "DejaVuSans.ttf"
 
 ## The size of normal dialogue text.
-define gui.text_size = 14
+define gui.text_size = 20
 
 ## The size of character names.
-define gui.name_text_size = 19
+define gui.name_text_size = 14
 
 ## The size of text in the game's user interface.
 define gui.interface_text_size = 14
@@ -140,6 +140,7 @@ define gui.namebox_borders = Borders(5, 5, 5, 5)
 ## If True, the background of the namebox will be tiled, if False, the
 ## background of the namebox will be scaled.
 define gui.namebox_tile = False
+
 
 
 ## The placement of dialogue relative to the textbox. These can be a whole
@@ -500,3 +501,12 @@ define gui.text_color = "#FFFFFF"
 define gui.dialogue_text_outlines = [
     (1, "#000000", 1, 1)
 ]
+
+
+
+
+define gui.name_xpos = 6
+define gui.name_ypos = -40
+define gui.name_xalign = 0.0
+
+define gui.dialogue_line_spacing = 10
