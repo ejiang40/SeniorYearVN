@@ -12,6 +12,8 @@ define j = Character("Jack")
 
 define l = Character("Lucien")
 
+define emi = Character("Emi")
+
 
 # The game starts here.
 label start:
@@ -27,6 +29,7 @@ label start:
     n "and each day I wake up from now on..."
     n "I'll forget another part of you."
     n "That's just the way it is."
+
     pause 2.0
 
     n "After a while, the pieces of your face don't fit together anymore."
@@ -89,7 +92,6 @@ label start:
     # directory.
 
 
-    # These display lines of dialogue.
 
     e "...I'm walking home."
 
@@ -180,17 +182,18 @@ label titlecard:
 
 label latenight:
     play music "audio/ambient.ogg" loop
-    jn "FlghfshgjfkhajkjgkGkkgkfhkajH"
-    jn "hkgkgjfhahsgdhkahshskaslskshsh"
-    jn "grjfkdkajsjslslshdhjsajshsjskssh"
-    jn "bdhnb"
-    jn "bdm."
+    # Half-asleep brain noise: the glitch calms down as Jack comes to.
+    jn "{glitch=0.9}FlghfshgjfkhajkjgkGkkgkfhkajH{/glitch}"
+    jn "{glitch=0.75}hkgkgjfhahsgdhkahshskaslskshsh{/glitch}"
+    jn "{glitch=0.6}grjfkdkajsjslslshdhjsajshsjskssh{/glitch}"
+    jn "{glitch=0.35}bdhnb{/glitch}"
+    jn "{glitch=0.15}bdm.{/glitch}"
 
     jn "What time is it?"
 
     jn "..."
     jn "4 AM."
-    scene bg room_night with fade
+    scene bg room_night_lit with fade
 
     jn "I had a good day today."
     jn "It was my first good day in a long time."
@@ -234,7 +237,7 @@ label latenight:
     jn "Happy to be able to stay up like this again. Watching my friends fry their brains. Talking with them about nothing until 4 in the morning. I might be ruining my life with this degenerate routine, but"
     jn "if I really hated it… wouldn’t I stop?"
 
-    scene bg room_night with fade
+    scene bg room_night_lit with fade
 
     jn "The sun starts peeking out my window."
 
@@ -309,3 +312,43 @@ label latenight:
     jn "I guess I’ll switch to text mode… not really in the mood for looking at those gross things…"
 
     jn "I click the “New Text Chat” button."
+
+    jump latenight_moegle
+
+
+## Ch.1: the random chat (Moegle) ##############################################
+## SETUP / PLACEHOLDER: the chat lines below only demo the system. Replace
+## them with the real scene. See moegle.rpy for every command.
+
+label latenight_moegle:
+    stop music fadeout 2.0
+    scene black with fade
+
+    moegle time "05:41"
+    moegle open
+    pause 0.5
+    moegle connect
+
+    moegle stranger "hi"
+
+    menu:
+        "hey":
+            moegle me "hey"
+        "...its almost 6am":
+            moegle me "...its almost 6am"
+
+    moegle stranger "cant sleep either huh" typing 2.5
+
+    moegle me "no"
+    moegle me "youre not naked are you"
+
+    moegle stranger "lol no"
+    moegle stranger "im on the roof of my dorm watching the sky get lighter"
+
+    jn "...The roof?"
+
+    moegle time "05:43"
+    moegle disconnect
+
+    moegle close
+    return

@@ -208,9 +208,13 @@ style input:
 screen choice(items):
     style_prefix "choice"
 
-    vbox:
-        for i in items:
-            textbutton i.caption action i.action
+    if moegle_active:
+        ## While the chat client is open, choices are reply suggestions.
+        use moegle_choice(items)
+    else:
+        vbox:
+            for i in items:
+                textbutton i.caption action i.action
 
 
 style choice_vbox is vbox
@@ -309,6 +313,10 @@ screen navigation():
             textbutton _("Save") action ShowMenu("save")
 
         textbutton _("Load") action ShowMenu("load")
+
+        if config.developer:
+            ## Dev builds only (see dev_tools.rpy).
+            textbutton _("Scene Select") action ShowMenu("dev_scene_select")
 
         textbutton _("Preferences") action ShowMenu("preferences")
 
