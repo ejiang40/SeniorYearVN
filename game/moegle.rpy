@@ -12,7 +12,12 @@
 ##   moegle system "text"         a grey "-- text --" line
 ##   moegle disconnect            the stranger leaves
 ##   moegle disconnect me         Jack leaves
+##   moegle newchat               Jack hits NEW CHAT: fresh log, new stranger
+##   moegle error "text"          BZZT: static, shake, error popup, chat lost
 ##   moegle close                 hide the client
+##
+## Emoticons the font can't draw (like ಠ_ಠ) are swapped for small images,
+## see MOEGLE_EMOTES.
 ##
 ## Player choices are ordinary `menu:` blocks: while Moegle is open they
 ## appear as reply suggestions above the text box instead of the normal menu.
@@ -36,6 +41,8 @@ default moegle_sending = False       # ==> button flash
 default moegle_waiting = False       # click-to-continue marker
 default moegle_connected = False
 default moegle_mood = "sleepy"
+default moegle_newchat_flash = False
+default moegle_bzzt = False
 default moegle_recent = [
     ("Stranger", "disconnected"),
     ("Stranger", "disconnected"),
@@ -49,12 +56,12 @@ python early:
 
     ## Custom statement: `moegle <command> ["text"] [typing <seconds>]` ########
 
-    MOEGLE_COMMANDS = ("open", "close", "connect", "disconnect", "stranger", "me", "system", "time")
+    MOEGLE_COMMANDS = ("open", "close", "connect", "disconnect", "newchat", "error", "stranger", "me", "system", "time")
 
     def _moegle_parse(l):
         cmd = l.word()
         rv = {"cmd": cmd, "text": None, "typing": None, "who": "stranger"}
-        if cmd in ("stranger", "me", "system", "time"):
+        if cmd in ("stranger", "me", "system", "time", "error"):
             rv["text"] = l.string()
             if rv["text"] is None:
                 l.error("moegle %s needs a quoted string" % cmd)
@@ -71,6 +78,8 @@ python early:
         elif cmd == "close": moegle_close()
         elif cmd == "connect": moegle_connect()
         elif cmd == "disconnect": moegle_disconnect(p["who"])
+        elif cmd == "newchat": moegle_newchat()
+        elif cmd == "error": moegle_error(p["text"])
         elif cmd == "stranger": moegle_stranger(p["text"], p["typing"])
         elif cmd == "me": moegle_me(p["text"])
         elif cmd == "system": moegle_system(p["text"])
@@ -89,15 +98,25 @@ python early:
 
 init -2 python:
 
+    # Emoticons missing from the chat font -> inline images.
+    MOEGLE_EMOTES = {
+        "ಠ_ಠ": "{image=gui/moegle/emote_look.png}",
+    }
+
     def _moegle_escape(s):
         # Log lines are shown with substitute False, so only {tags} need escaping.
-        return s.replace("{", "{{")
+        s = s.replace("{", "{{")
+        for emote, img in MOEGLE_EMOTES.items():
+            s = s.replace(emote, img)
+        return s
 
     def moegle_line_markup(entry):
         """Turns one log entry into Text markup (Pesterchum-style)."""
         kind, clock, text = entry
         if kind == "system":
             return "{color=#6d6d6d}-- %s --{/color}" % _moegle_escape(text)
+        if kind == "error":
+            return "{color=#d4231a}-- %s --{/color}" % _moegle_escape(text)
         name, tag, color = MOEGLE_ME if kind == "me" else MOEGLE_STRANGER
         return "{color=#8a8a8a}[%s]{/color} {color=%s}%s: %s{/color}" % (
             clock, color, tag, _moegle_escape(text))
@@ -110,6 +129,11 @@ init -2 python:
         # The viewport clamps this to the bottom on its next render.
         moegle_yadj.value = float("inf")
         renpy.restart_interaction()
+
+    def moegle_hide_textbox():
+        # Hide the narration box while the chat itself is "talking".
+        if store._window:
+            _window_hide(None)
 
     def moegle_wait_click():
         store.moegle_waiting = True
@@ -131,15 +155,17 @@ init -2 python:
         renpy.with_statement(Dissolve(0.6))
 
     def moegle_connect():
+        moegle_hide_textbox()
         me, me_tag, _ = MOEGLE_ME
         st, st_tag, _ = MOEGLE_STRANGER
         store.moegle_connected = True
-        store.moegle_recent = store.moegle_recent + [(st, "online")]
+        store.moegle_recent = (store.moegle_recent + [(st, "online")])[-11:]
         _moegle_add("system", "%s [%s] began chatting with a random stranger [%s] at %s" % (me, me_tag, st_tag, store.moegle_clock))
         _moegle_add("system", "you're now chatting with a random stranger. say hi!")
         renpy.pause(0.6)
 
     def moegle_disconnect(who="stranger"):
+        moegle_hide_textbox()
         me, me_tag, _ = MOEGLE_ME
         st, st_tag, _ = MOEGLE_STRANGER
         store.moegle_typing = False
@@ -154,8 +180,9 @@ init -2 python:
         moegle_wait_click()
 
     def moegle_stranger(text, typing=None):
+        moegle_hide_textbox()
         if typing is None:
-            typing = min(4.0, 0.9 + len(text) * 0.045)
+            typing = min(3.5, 0.6 + len(text) * 0.04)
         store.moegle_typing = True
         moegle_scroll_bottom()
         renpy.pause(typing)
@@ -165,6 +192,7 @@ init -2 python:
         moegle_wait_click()
 
     def moegle_me(text):
+        moegle_hide_textbox()
         store.moegle_draft = text
         renpy.restart_interaction()
         renpy.pause(len(text) / float(MOEGLE_TYPE_CPS) + 0.45)
@@ -177,8 +205,41 @@ init -2 python:
         renpy.pause(0.35)
 
     def moegle_system(text):
+        moegle_hide_textbox()
         _moegle_add("system", text)
         moegle_wait_click()
+
+    def moegle_newchat():
+        moegle_hide_textbox()
+        st = MOEGLE_STRANGER[0]
+        # Whoever we were talking to is now in the history list.
+        if store.moegle_recent and store.moegle_recent[-1][1] == "online":
+            store.moegle_recent = store.moegle_recent[:-1] + [(st, "you skipped")]
+        store.moegle_typing = False
+        store.moegle_newchat_flash = True
+        renpy.sound.play("audio/dialogueclick.mp3")
+        renpy.pause(0.15, hard=True)
+        store.moegle_newchat_flash = False
+        store.moegle_log = []
+        moegle_scroll_bottom()
+        renpy.pause(0.35, hard=True)
+        moegle_connect()
+
+    def moegle_error(text):
+        moegle_hide_textbox()
+        st = MOEGLE_STRANGER[0]
+        store.moegle_typing = False
+        store.moegle_draft = ""
+        # BZZT: static + shake.
+        store.moegle_bzzt = True
+        renpy.sound.play("audio/bzzt.wav")
+        renpy.pause(0.55, hard=True)
+        store.moegle_bzzt = False
+        store.moegle_connected = False
+        if store.moegle_recent:
+            store.moegle_recent = store.moegle_recent[:-1] + [(st, "connection lost")]
+        _moegle_add("error", text)
+        renpy.call_screen("moegle_error", text)
 
     moegle_yadj = ui.adjustment()
 
@@ -245,8 +306,13 @@ screen moegle():
     # Laptop desktop behind the windows.
     add Solid("#151821")
 
-    use moegle_main_window
-    use moegle_chat_window
+    fixed:
+        at (moegle_shake if moegle_bzzt else moegle_still)
+        use moegle_main_window
+        use moegle_chat_window
+
+    if moegle_bzzt:
+        add "moegle_static"
 
 
 screen moegle_main_window():
@@ -283,19 +349,22 @@ screen moegle_main_window():
                 xfill True ysize 214
                 padding (6, 5)
                 vbox:
-                    spacing 3
+                    spacing 2
                     for i, (name, status) in enumerate(moegle_recent):
                         $ live = (status == "online")
+                        $ lost = (status == "connection lost")
                         hbox:
                             spacing 5
                             add ("gui/moegle/mood_wired.png" if live else "gui/moegle/mood_bored.png") zoom 0.7 yalign 0.5
                             text name style "moegle_px" color ("#fff03c" if live else "#9a99d6") yalign 0.5
-                            text "([status])" style "moegle_px" color ("#7cff7c" if live else "#6a6a6a") size 10 yalign 0.5
+                            text "([status])" style "moegle_px" color ("#7cff7c" if live else ("#ff5a3c" if lost else "#6a6a6a")) size 10 yalign 0.5
 
             hbox:
                 xalign 0.5
                 spacing 6
-                textbutton "NEW CHAT" style "moegle_btn" text_style "moegle_btn_text"
+                textbutton "NEW CHAT" style "moegle_btn" text_style "moegle_btn_text":
+                    if moegle_newchat_flash:
+                        background Frame("gui/moegle/btn_hover.png", 3, 3)
                 textbutton "BLOCK" style "moegle_btn" text_style "moegle_btn_text" background Frame("gui/moegle/btn_red.png", 3, 3)
                 textbutton "MOEGLE!" style "moegle_btn" text_style "moegle_btn_text"
 
@@ -447,3 +516,66 @@ screen moegle_choice(items):
                     text_style "moegle_log_text"
                     text_color "#fff03c"
                     text_hover_color "#000000"
+
+
+## BZZT + error popup #########################################################
+
+image moegle_static:
+    "vfx/static0.png"
+    pause 0.05
+    "vfx/static1.png"
+    pause 0.05
+    "vfx/static2.png"
+    pause 0.05
+    repeat
+
+transform moegle_still:
+    xoffset 0 yoffset 0
+
+transform moegle_shake:
+    xoffset 0 yoffset 0
+    block:
+        linear 0.03 xoffset -9 yoffset 3
+        linear 0.03 xoffset 7 yoffset -4
+        linear 0.03 xoffset -4 yoffset 5
+        linear 0.03 xoffset 10 yoffset -2
+        linear 0.03 xoffset 0 yoffset 0
+        repeat
+
+transform moegle_pop:
+    zoom 0.9 alpha 0.0
+    easeout 0.15 zoom 1.0 alpha 1.0
+
+screen moegle_error(message):
+    modal True
+    zorder 20
+    style_prefix "moegle"
+
+    add Solid("#0008")
+
+    frame:
+        background Frame("gui/moegle/win.png", 6, 6)
+        align (0.5, 0.42)
+        xsize 420
+        padding (8, 8)
+        at moegle_pop
+
+        vbox:
+            spacing 8
+            xfill True
+            frame:
+                background Frame("gui/moegle/btn_red.png", 3, 3)
+                xfill True padding (8, 4)
+                text "MOEGLE 6.0 - ERROR" style "moegle_px" color "#fff6c8"
+            frame:
+                background Frame("gui/moegle/panel.png", 3, 3)
+                xfill True padding (12, 12)
+                hbox:
+                    spacing 12
+                    add "gui/moegle/mood_wretched.png" zoom 2 yalign 0.5
+                    text message style "moegle_px" color "#fff03c" size 12 yalign 0.5 substitute False
+            textbutton "OK":
+                style "moegle_btn" text_style "moegle_btn_text"
+                xalign 0.5 xminimum 70
+                hover_background Frame("gui/moegle/btn_hover.png", 3, 3)
+                action Return()

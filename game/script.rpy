@@ -316,12 +316,11 @@ label latenight:
     jump latenight_moegle
 
 
-## Ch.1: the random chat (Moegle) ##############################################
-## SETUP / PLACEHOLDER: the chat lines below only demo the system. Replace
-## them with the real scene. See moegle.rpy for every command.
+## Ch.1: the random chat (Moegle) -> the video call (Netverse) #################
+## Chat commands are documented in moegle.rpy, call commands in netverse.rpy.
 
 label latenight_moegle:
-    stop music fadeout 2.0
+    # clouds.mp3 from the previous scene keeps playing through the chat.
     scene black with fade
 
     moegle time "05:41"
@@ -329,26 +328,228 @@ label latenight_moegle:
     pause 0.5
     moegle connect
 
-    moegle stranger "hi"
+    moegle stranger "Yo"
+    moegle me "Hey lol"
+    moegle stranger "Hi =) wassup"
+    moegle me "nuthin much lol"
+    moegle stranger "Wow"
+    moegle stranger "how interesting"
+    moegle me "I mean"
+    moegle me "Whats actually up is"
+    moegle me "i got tired of looking at naked people on video mode. I just switched to text mode lol"
+    moegle me "You might be the first non-pervert I’ve talked to here today."
+    moegle stranger "LOL who says im not one ?? I js noped out on the cam section too though"
+    moegle stranger "I got tired of looking at *****"
+    moegle stranger "But it looks like I have to text them now instead!!"
+    moegle stranger ">:)"
+    moegle me "Good one bro"
+    moegle stranger "Thanx :P"
+    moegle stranger "Wuz your name"
+    moegle me "Jack"
+    moegle stranger "I’m Emi"
+    moegle me "Nicee to meetcha"
+    moegle me "So what’s on your mind"
+    moegle stranger "…besides naked people?"
+    moegle stranger "Hmm"
+    moegle stranger "nothing much"
+    moegle stranger "I just can’t sleep dude"
+    moegle me "Me neither"
+    moegle time "05:44"
+    moegle stranger "It’s the first day of school tomorrow. I always get insomnia before the first day." typing 3.0
+    moegle me "Me too… wait, how old are you?"
+    moegle stranger "I’m 21"
+    moegle stranger "Creep ಠ_ಠ"
+    moegle me "Lol chill I was just making sure you weren’t some middle schooler"
+    moegle me "I’ve been in school about a week"
+    moegle stranger "Are you in uni?"
+    moegle me "Yeah"
+    moegle stranger "Where"
+    moegle me "[Technical School], baby"
+    moegle stranger "Fr?"
+    moegle stranger "I go to [Art School near technical school]"
+    moegle me "wait, really?"
 
-    menu:
-        "hey":
-            moegle me "hey"
-        "...its almost 6am":
-            moegle me "...its almost 6am"
+    jn "I look out my window."
 
-    moegle stranger "cant sleep either huh" typing 2.5
+    moegle me "I can literally see SCAD from my room…"
+    moegle time "05:46"
+    moegle stranger "Wow, we’re close"
+    moegle stranger "Get away from me ಠ_ಠ"
+    moegle stranger "Jkjk"
+    moegle me "This is actually my first time talking to one of you art freaks"
+    moegle stranger "Same here, nerd >:3"
+    moegle stranger "Wanna voice call?" typing 2.0
+    moegle me "yknow what, sure"
 
-    moegle me "no"
-    moegle me "youre not naked are you"
+    moegle error "TIMEOUT ERROR: You have lost connection to the moegle server."
 
-    moegle stranger "lol no"
-    moegle stranger "im on the roof of my dorm watching the sky get lighter"
+    jn "…"
+    jn "Are you serious?"
+    jn "There’s no way that just happened!"
+    jn "My internet just went out!"
+    jn "…"
+    jn "…"
+    jn "Wait, now it’s back.."
+    jn "But the chat’s been disconnected!!"
+    jn "I spam the new chat button."
 
-    jn "...The roof?"
+    moegle time "05:47"
+    moegle newchat
+    moegle me "Emi?"
+    moegle stranger "Hello"
+    moegle stranger "Uh. No."
 
-    moegle time "05:43"
+    moegle newchat
+    moegle stranger "Erm shawty asl???"
+    moegle me "Emi?"
+    moegle stranger "Is that your name? Hello cutie"
+
+    moegle newchat
+    moegle me "Yo Emi it’s jack"
+    moegle stranger "Oh my gosh jack!! Yay!!!"
+    moegle stranger "just kidding"
     moegle disconnect
 
-    moegle close
+    jn "I frantically search for the person I was talking to, but the odds of me matching into her again must be astronomical at this point…"
+
+    moegle time "05:50"
+    moegle newchat
+    jn "…click."
+    moegle newchat
+    jn "…click."
+    moegle newchat
+    jn "…click."
+
+    jn "Dang…"
+    jn "She seemed kind of cool."
+
+    moegle newchat
+    jn "…click.."
+    moegle newchat
+    jn "…click…"
+
+    jn "I can feel my hope waning…"
+    jn "…"
+    jn "But then…"
+
+    moegle time "05:53"
+    moegle newchat
+    jn "click."
+
+    moegle me "Emi?"
+    moegle stranger "Uh"
+    moegle stranger "wtf o_0"
+    moegle stranger "wassup…?"
+    moegle stranger "Wait"
+    moegle stranger "Jack?"
+    moegle me "Yo"
+    moegle me "Emi"
+    moegle me "My internet went out"
+    moegle stranger "Oooohhhhhhh"
+    moegle stranger "Okay okay lemme give you my netverse ID" typing 2.5
+
+    jn "We exchange our IDs for a more stable chat service. She adds me as a friend and I accept."
+    jn "A call alert pops up, and I pick it up."
+
+    ## The video call ###########################################################
+    netverse ring "Emi"
+
+    jn "A dark face lit up with pops on my screen. It takes me a while before I realize that the face is my own."
+    jn "Then I realize that this is a video call, and Emi can see what I’m seeing right now."
+
+    emi "Oh shit, sorry!"
+    jn "I hear a giggling voice from my earbuds."
+    j "Did you do that on purpose!?"
+    emi "No!"
+    jn "She’s still giggling."
+    j "What the hell…"
+
+    netverse mycam off
+    jn "I disable my video camera."
+
+    emi "Hahahaha!"
+    j "Stop laughing!"
+
+    jn "She saw what I looked like. That’s pretty embarrassing. I’m definitely not at my best right now, visually."
+
+    j "Shouldn’t your camera have come on, too!?"
+
+    stop music fadeout 3.0
+    emi "Okay, okay, just hold on…"
+    window hide
+    pause 2.5
+
+    netverse theircam on
+    play audio "audio/EmiChime.ogg"
+    pause 1.0
+
+    jn "Then her camera turns on, and I see a new face pop on my screen."
+    jn "It’s dark, but my chat buddy looks like a pretty normal girl…"
+    jn "Something’s going on here…"
+
+    j "I really am talking to a predator, aren’t I? Is this an AI video filter?"
+    emi "No, I’m real!"
+    j "Prove it… do something weird."
+
+    jn "The figure on the other side of the screen puts a spoon on her head."
+    netverse prop spoon
+    emi "LOOK! I’m FREAKIN REAL!!"
+
+    jn "Then, she shakes the camera and throws her hands out threateningly."
+    netverse chaos on
+    emi "CHAOS MOTION ARHGAHAHA"
+    netverse chaos off
+    netverse prop none
+
+    j "Alright, I believe you!"
+    emi "{i}*giggles*{/i} Okay, now it’s your turn!"
+    j "What? Wait…"
+    emi "Turn your camera back on, and draw something on your face!"
+    j "No."
+    emi "But it’s your turn to prove you’re real! Come on!"
+    j "There’s way more need for me to check if you were real than the other way around."
+    emi "Booo"
+    j "That’s just true"
+    emi "How’z that"
+    j "There are so many predators pretending to be girls online, trying to trick young men like me into showing…you know…my treasure… and then blackmailing me with it."
+    j "I should know. It’s happened to me so many times before…"
+    emi "Does that mean you’re gonna whip it out on me!? This soon!? I think YOU’RE the predator!"
+    j "Maybe I am… You really should be more careful… The internet has always been dominated by the forces of male lust…"
+
+    jn "(did I actually just say that?)"
+
+    emi "…"
+    emi "PFFT"
+    emi "Why did you get so ominous just then!?"
+    emi "You’re right though, I was going to blackmail you eventually."
+
+    netverse focus on
+    jn "There’s a bit of a pause, which gives me more time to look at my chat buddy."
+    jn "Her blonde hair, sharp teeth, and saucer-like green eyes flash in the darkness."
+    jn "…"
+    netverse focus off
+    emi "um, hello?"
+    jn "Oh shit, I really zoned out there."
+
+    j "Sorry, I think I’m getting a little sleepy."
+    emi "It’s only 6AM!"
+    j "Don’t you have class tomorrow?"
+    emi "I’m only on because I… can’t… sleep."
+    jn "She yawns."
+    emi "Damn, you’re contagious…"
+    j "Okay, one of us has to draw the line in the sand. I’m going to close my computer now, and go to bed."
+    emi "Aww"
+    j "It was cool meeting you though. I didn’t think I’d meet another student tonight…"
+
+    netverse doze
+    jn "Oop, it looks like Emi has already fallen asleep."
+    jn "I sigh and close my laptop. It goes back under the bed…"
+
+    netverse hangup
+    scene black with Dissolve(1.5)
+
+    jn "Well…"
+    jn "I pass out within a few minutes of closing my eyes…"
+
+    pause 2.0
     return

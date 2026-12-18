@@ -16,7 +16,7 @@ define dev_scene_titles = {
     "start": "Prologue: Rain / walking home",
     "titlecard": "Title card",
     "latenight": "Ch.1: 4 AM, Jack's room",
-    "latenight_moegle": "Ch.1: Moegle random chat (setup)",
+    "latenight_moegle": "Ch.1: Moegle chat + Netverse call with Emi",
 }
 
 # Engine labels that should never appear in the list.
