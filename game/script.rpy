@@ -14,6 +14,9 @@ define l = Character("Lucien")
 
 define emi = Character("Emi")
 
+# Length of audio/EmiChime.ogg, used to hold on Emi's camera reveal.
+define EMI_CHIME_SECONDS = 23.6
+
 
 # The game starts here.
 label start:
@@ -73,7 +76,7 @@ label start:
 
     n "They move forward, one in front of the other, step by step..."
     nvl clear
-    n "Pitter… Patter … Pitter …Patter..."
+    n "Pitter... Patter ... Pitter ...Patter..."
 
     pause 2.0
     nvl clear
@@ -96,9 +99,9 @@ label start:
     e "...I'm walking home."
 
     show crowd with fade
-    e "The sun is setting… it dyes the clouds pink in the hazy orange sky above me."
+    e "The sun is setting... it dyes the clouds pink in the hazy orange sky above me."
 
-    e "People pass by around me… they’re also on their way home."
+    e "People pass by around me... they’re also on their way home."
 
     e "I’m caught in the flow of people."
 
@@ -154,6 +157,9 @@ label start:
     return
 
 label titlecard:
+    # Music guard: this scene starts silent, however it's reached.
+    stop music fadeout 1.0
+    stop ambience fadeout 2.0
     n "RetroFuturistic Hardware Presents..."
     nvl clear
     scene white
@@ -181,7 +187,9 @@ label titlecard:
 
 
 label latenight:
+    # Music guard: set this scene's audio explicitly, however it's reached.
     play music "audio/ambient.ogg" loop
+    stop ambience fadeout 1.0
     # Half-asleep brain noise: the glitch calms down as Jack comes to.
     jn "{glitch=0.9}FlghfshgjfkhajkjgkGkkgkfhkajH{/glitch}"
     jn "{glitch=0.75}hkgkgjfhahsgdhkahshskaslskshsh{/glitch}"
@@ -189,128 +197,92 @@ label latenight:
     jn "{glitch=0.35}bdhnb{/glitch}"
     jn "{glitch=0.15}bdm.{/glitch}"
 
-    jn "What time is it?"
-
-    jn "..."
-    jn "4 AM."
+    jn "4 AM, again."
     scene bg room_night_lit with fade
 
-    jn "I had a good day today."
-    jn "It was my first good day in a long time."
-
-    jn "I went to class."
-    jn "I talked to people there."
-    jn "I studied."
-    jn "I went on a jog."
-    jn "I practiced piano at the student center."
-
-    jn "I did everything I wanted to do today."
-    pause 1.0
-    jn "Then I got home."
-
     jn "..."
 
-    jn "Did you know that the most important part of our brain's health..."
+    jn "I had such a productive day. I woke up early. I went on a jog. I played the piano. I even studied! But because of you guys... all of that will be tossed to the wind."
+    jn "It’s a basic tenet of self-improvement: When you don’t sleep, your body doesn’t grow, and your mind doesn’t learn."
 
-    jn "is our sleep?"
+    j "I just wanted to go to bed at a normal time...guys.. Please be serious with me. Seriously tell me, am I asking too much, if I just want one full night of sleep this summer?"
 
-    jn "In fact, they've done studies. You basically can't learn anything new if you don't get enough sleep."
-
-    jn "You can't get better at anything if you don't sleep at least a little."
-    pause 1.0
-    jn "In other words, you can't escape your miserable incompetence at everything you care about if you don't sleep."
-    pause 1.0
-
-    jn "My friend's voice responds from the other side of the screen."
-
+    jn "Tommy laughs. Lucien cackles."
     l "Every night you say this, Jack."
+    jn "Lucien leans into his mic:"
+    l "And every night, you’re the one begging us to stay awake at the end..."
 
-    l "And every night, you're the one begging us to stay awake at the end…"
+    jn "Lucien goes back to playing online games with Tommy. Tommy somehow still has the energy to bounce up and down in his chair."
+    jn "I look at Lucien’s face in the video call window. The twisted look in his eyes would creep me out more if I didn’t see it basically every night at this point."
+    jn "The eyes, transfixed by the flashing and gunfire on his screen. A light thread of drool spindling down the corner of his mouth. And he’s.... happy. Happy that he gets to do this every night."
+    jn "Maybe I’m happy right now too."
+    jn "Happy to be able to stay up like this again. Watching my friends fry their brains. Talking with them about nothing until 4 in the morning."
+    jn "We might be ruining our sleep schedule with this degenerate routine, but if I really hated it... wouldn’t I stop?"
+    jn "It’s hard to stop in the moment."
+    jn "And now, now, I do hate the routine."
+    jn "Because everyone got tired and left the call."
 
-    jn "Lucien goes back to playing online games with Tommy."
-    
-    jn "I look at Lucien's face in the video call window."
-    jn "The twisted look in his eyes would creep me out more if I didn't see it basically every night at this point."
-    jn "The eyes, transfixed by the flashing and gunfire on his screen. A light thread of drool spindling down the corner of his mouth. And he's…. happy. Happy that he gets to do this every night."
-    jn "Maybe I'm happy right now too."
-
-    jn "Happy to be able to stay up like this again. Watching my friends fry their brains. Talking with them about nothing until 4 in the morning. I might be ruining my life with this degenerate routine, but"
-    jn "if I really hated it… wouldn’t I stop?"
-
-    scene bg room_night_lit with fade
-
-    jn "The sun starts peeking out my window."
-
-    l "Alright, I have to get up early tommorow. Good night, Jack."
-
-    j "What? Wai-"
-
-    jn "He leaves our voice call. Tommy follows without even saying bye."
-
-    jn "..."
     stop music fadeout 3.0
     jn "Every call must end eventually."
-
-    jn "All the dumb laughs disappear, and you’re left with nothing but your lonely, addled thoughts…"
-
+    jn "All the laughs disappear, and you’re left with nothing but your lonely, addled thoughts..."
     jn "Now I have to close my laptop, slide it off the bed, under it so I don’t step on it in the morning (never again), close my twitching eyes, pull the blanket over me, and lay down."
-
-    jn "Augh… I can feel it… the hollow cave behind my eyes."
-
-    jn "The dark, hollow cave… melting wax walls, pooling at the bottom of my skull…"
+    jn "Augh... I can feel it... the hollow cave behind my eyes."
+    jn "The dark, hollow cave... melting wax walls, pooling at the bottom of my skull..."
 
     jn "This moment, right here, before I faint, while I’m still awake enough to regret how I spent the night,"
-
     jn "feeling for sure that I’m just never going to pull it together, never going to become better at anything I care about,"
-
-    jn "that it’s going to be like this forever, that I’m going to die alone, thinking…what...if..?"
+    jn "that it’s going to be like this forever, that I’m going to die alone, thinking...what...if..?"
 
     scene black with fade
 
-    jn "And then…sleep takes me."
-
-    jn "…"
-
-    jn "I said, and then… sleep takes me."
- 
+    jn "And then...sleep takes me."
     jn "..."
-    
+    jn "I said, and then... sleep takes me."
+    jn "..."
     jn "It takes me."
-
     jn "It takes me."
-
-    jn "It's supposed to take me."
-
+    jn "It’s supposed to take me."
     jn "Take me."
-
     jn "Take me."
-
     jn "Take me. Take me. Please just take me. I’ll worry about it all tomorrow. Please just take me. Please."
+    jn "..."
     play music "audio/clouds.mp3"
-    jn "…God."
-
+    jn "God."
     jn "Dammit."
-
-    jn "…how long has it been since I put the laptop away? 45 minutes?"
-
+    jn "...how long has it been since I put the laptop away? 45 minutes?"
     jn "I feel very acutely, all of a sudden, that the wave of sleep has left me behind for another few hours."
+    jn "Sigh..."
 
-    jn "Sigh…"
-    
+    menu:
+        "Get up":
+            jump sitbackup
+
+        "Stay in bed.":
+            jn "...No. The blue light will just keep me up..."
+            jn "I just need to stay in bed..."
+            jn "think about things..."
+            # PLACEHOLDER glitched thoughts: swap in whatever text you want scrambled.
+            jn "{glitch=0.7}hgfjdkslahgfjdkslaghfjdksl{/glitch}"
+            jn "{glitch=0.85}mmnnnghhhhfjdkslfjdkslaaaa{/glitch}"
+            jn "...."
+            jn "I just don’t have it tonight."
+            jn "...Alright, it’s okay Jack, it happens..."
+            jump sitbackup
+
+
+label sitbackup:
+    # Music guard: clouds.mp3 carries on from latenight; if_changed means it
+    # only (re)starts when something else was playing (Scene Select, loads).
+    play music "audio/clouds.mp3" if_changed
+    stop ambience fadeout 1.0
     jn "I sit back up. I grope under my bed and grab onto the still-warm laptop with my sweaty hands."
-
     jn "I go to a random video chat website. I use these websites when I can’t sleep."
-
-    jn "I press the new chat button and am greeted by something obscene…right…this is what these random online chatrooms are known for…"
-
+    jn "My first match is with a middle-aged woman who doesn’t say much. I try to make her laugh, but I don’t think she even understood English."
+    jn "I press the new chat button and am greeted by something obscene...right...this is what these random online chatrooms are known for..."
     jn "New chat, naked guy."
-
     jn "New chat, naked guy."
-
-    jn "New chat, naked guy… Wow, that one had cat ears and a bra on… what kind of weird fantasy is he fulfilling?"
-
-    jn "I guess I’ll switch to text mode… not really in the mood for looking at those gross things…"
-
+    jn "New chat, naked guy... Wow, that one had cat ears and a bra on... what kind of weird fantasy is he fulfilling?"
+    jn "I guess I’ll switch to text mode... not really in the mood for being exposed at even more..."
     jn "I click the “New Text Chat” button."
 
     jump latenight_moegle
@@ -320,7 +292,10 @@ label latenight:
 ## Chat commands are documented in moegle.rpy, call commands in netverse.rpy.
 
 label latenight_moegle:
-    # clouds.mp3 from the previous scene keeps playing through the chat.
+    # Music guard: clouds.mp3 keeps playing from sitbackup (if_changed), but
+    # is forced on if the scene is reached any other way.
+    play music "audio/clouds.mp3" if_changed
+    stop ambience fadeout 1.0
     scene black with fade
 
     moegle time "05:41"
@@ -349,14 +324,14 @@ label latenight_moegle:
     moegle stranger "I’m Emi"
     moegle me "Nicee to meetcha"
     moegle me "So what’s on your mind"
-    moegle stranger "…besides naked people?"
+    moegle stranger "...besides naked people?"
     moegle stranger "Hmm"
     moegle stranger "nothing much"
     moegle stranger "I just can’t sleep dude"
     moegle me "Me neither"
     moegle time "05:44"
     moegle stranger "It’s the first day of school tomorrow. I always get insomnia before the first day." typing 3.0
-    moegle me "Me too… wait, how old are you?"
+    moegle me "Me too... wait, how old are you?"
     moegle stranger "I’m 21"
     moegle stranger "Creep ಠ_ಠ"
     moegle me "Lol chill I was just making sure you weren’t some middle schooler"
@@ -371,7 +346,7 @@ label latenight_moegle:
 
     jn "I look out my window."
 
-    moegle me "I can literally see SCAD from my room…"
+    moegle me "I can literally see SCAD from my room..."
     moegle time "05:46"
     moegle stranger "Wow, we’re close"
     moegle stranger "Get away from me ಠ_ಠ"
@@ -379,16 +354,26 @@ label latenight_moegle:
     moegle me "This is actually my first time talking to one of you art freaks"
     moegle stranger "Same here, nerd >:3"
     moegle stranger "Wanna voice call?" typing 2.0
-    moegle me "yknow what, sure"
+
+    menu:
+        "You’re a guy, aren’t you...":
+            moegle me "You’re a guy, aren’t you..."
+            moegle stranger "So what if I am? What, you only want to see my face if i’m actually a girl? Creep! >:(" typing 3.0
+            moegle me "Haha hold on i was just joking"
+            moegle stranger "Send the ID nerd"
+
+        "yknow what, sure":
+            moegle me "yknow what, sure"
+            moegle stranger "Alright, my netverse is..."
 
     moegle error "TIMEOUT ERROR: You have lost connection to the moegle server."
 
-    jn "…"
+    jn "..."
     jn "Are you serious?"
     jn "There’s no way that just happened!"
     jn "My internet just went out!"
-    jn "…"
-    jn "…"
+    jn "..."
+    jn "..."
     jn "Wait, now it’s back.."
     jn "But the chat’s been disconnected!!"
     jn "I spam the new chat button."
@@ -410,27 +395,27 @@ label latenight_moegle:
     moegle stranger "just kidding"
     moegle disconnect
 
-    jn "I frantically search for the person I was talking to, but the odds of me matching into her again must be astronomical at this point…"
+    jn "I frantically search for the person I was talking to, but the odds of me matching into her again must be astronomical at this point..."
 
     moegle time "05:50"
     moegle newchat
-    jn "…click."
+    jn "...click."
     moegle newchat
-    jn "…click."
+    jn "...click."
     moegle newchat
-    jn "…click."
+    jn "...click."
 
-    jn "Dang…"
+    jn "Dang..."
     jn "She seemed kind of cool."
 
     moegle newchat
-    jn "…click.."
+    jn "...click.."
     moegle newchat
-    jn "…click…"
+    jn "...click..."
 
-    jn "I can feel my hope waning…"
-    jn "…"
-    jn "But then…"
+    jn "I can feel my hope waning..."
+    jn "..."
+    jn "But then..."
 
     moegle time "05:53"
     moegle newchat
@@ -439,7 +424,7 @@ label latenight_moegle:
     moegle me "Emi?"
     moegle stranger "Uh"
     moegle stranger "wtf o_0"
-    moegle stranger "wassup…?"
+    moegle stranger "wassup...?"
     moegle stranger "Wait"
     moegle stranger "Jack?"
     moegle me "Yo"
@@ -462,7 +447,7 @@ label latenight_moegle:
     j "Did you do that on purpose!?"
     emi "No!"
     jn "She’s still giggling."
-    j "What the hell…"
+    j "What the hell..."
 
     netverse mycam off
     jn "I disable my video camera."
@@ -475,21 +460,23 @@ label latenight_moegle:
     j "Shouldn’t your camera have come on, too!?"
 
     stop music fadeout 3.0
-    emi "Okay, okay, just hold on…"
+    emi "Okay, okay, just hold on..."
     window hide
     pause 2.5
 
     netverse theircam on
     play audio "audio/EmiChime.ogg"
-    pause 1.0
+    # Let the whole chime play over her reveal before any text appears.
+    # A click skips ahead (the chime keeps playing underneath).
+    $ renpy.pause(EMI_CHIME_SECONDS)
 
     jn "Then her camera turns on, and I see a new face pop on my screen."
-    jn "It’s dark, but my chat buddy looks like a pretty normal girl…"
-    jn "Something’s going on here…"
+    jn "It’s dark, but my chat buddy looks like a pretty normal girl..."
+    jn "Something’s going on here..."
 
     j "I really am talking to a predator, aren’t I? Is this an AI video filter?"
     emi "No, I’m real!"
-    j "Prove it… do something weird."
+    j "Prove it... do something weird."
 
     jn "The figure on the other side of the screen puts a spoon on her head."
     netverse prop spoon
@@ -503,7 +490,7 @@ label latenight_moegle:
 
     j "Alright, I believe you!"
     emi "{i}*giggles*{/i} Okay, now it’s your turn!"
-    j "What? Wait…"
+    j "What? Wait..."
     emi "Turn your camera back on, and draw something on your face!"
     j "No."
     emi "But it’s your turn to prove you’re real! Come on!"
@@ -511,14 +498,14 @@ label latenight_moegle:
     emi "Booo"
     j "That’s just true"
     emi "How’z that"
-    j "There are so many predators pretending to be girls online, trying to trick young men like me into showing…you know…my treasure… and then blackmailing me with it."
-    j "I should know. It’s happened to me so many times before…"
+    j "There are so many predators pretending to be girls online, trying to trick young men like me into showing...you know...my treasure... and then blackmailing me with it."
+    j "I should know. It’s happened to me so many times before..."
     emi "Does that mean you’re gonna whip it out on me!? This soon!? I think YOU’RE the predator!"
-    j "Maybe I am… You really should be more careful… The internet has always been dominated by the forces of male lust…"
+    j "Maybe I am... You really should be more careful... The internet has always been dominated by the forces of male lust..."
 
     jn "(did I actually just say that?)"
 
-    emi "…"
+    emi "..."
     emi "PFFT"
     emi "Why did you get so ominous just then!?"
     emi "You’re right though, I was going to blackmail you eventually."
@@ -526,7 +513,7 @@ label latenight_moegle:
     netverse focus on
     jn "There’s a bit of a pause, which gives me more time to look at my chat buddy."
     jn "Her blonde hair, sharp teeth, and saucer-like green eyes flash in the darkness."
-    jn "…"
+    jn "..."
     netverse focus off
     emi "um, hello?"
     jn "Oh shit, I really zoned out there."
@@ -534,22 +521,22 @@ label latenight_moegle:
     j "Sorry, I think I’m getting a little sleepy."
     emi "It’s only 6AM!"
     j "Don’t you have class tomorrow?"
-    emi "I’m only on because I… can’t… sleep."
+    emi "I’m only on because I... can’t... sleep."
     jn "She yawns."
-    emi "Damn, you’re contagious…"
+    emi "Damn, you’re contagious..."
     j "Okay, one of us has to draw the line in the sand. I’m going to close my computer now, and go to bed."
     emi "Aww"
-    j "It was cool meeting you though. I didn’t think I’d meet another student tonight…"
+    j "It was cool meeting you though. I didn’t think I’d meet another student tonight..."
 
     netverse doze
     jn "Oop, it looks like Emi has already fallen asleep."
-    jn "I sigh and close my laptop. It goes back under the bed…"
+    jn "I sigh and close my laptop. It goes back under the bed..."
 
     netverse hangup
     scene black with Dissolve(1.5)
 
-    jn "Well…"
-    jn "I pass out within a few minutes of closing my eyes…"
+    jn "Well..."
+    jn "I pass out within a few minutes of closing my eyes..."
 
     pause 2.0
     return

@@ -16,8 +16,28 @@ define dev_scene_titles = {
     "start": "Prologue: Rain / walking home",
     "titlecard": "Title card",
     "latenight": "Ch.1: 4 AM, Jack's room",
+    "sitbackup": "Ch.1: Sitting back up (after the bed choice)",
     "latenight_moegle": "Ch.1: Moegle chat + Netverse call with Emi",
+    "snow_demo": "Tech demo: Snow on the walk home",
+    "dream_miki": "Dream: \"When you close your eyes\"",
 }
+
+# Planned scenes that aren't written yet. They're listed (dimmed slightly, no
+# file location) so the outline is visible from Scene Select, but clicking
+# them does nothing. When one gets written, delete it from here: its label
+# will show up in the list above automatically.
+define dev_upcoming_scenes = [
+    "Ch.2: First day at the technical school",
+    "Ch.2: The art school across the street",
+    "Ch.2: Moving into the dorm",
+    "Ch.2: Meeting Emi in person",
+    "Ch.3: Lucien calls back",
+    "Ch.3: Your scent (memory)",
+    "Ch.3: Your face (memory)",
+    "Ch.4: First snow of senior year",
+    "Ch.4: Under the bridge",
+    "Ch.5: Pitter, patter",
+]
 
 # Engine labels that should never appear in the list.
 define dev_hidden_labels = {
@@ -73,9 +93,9 @@ init python:
         return _dev_scene_cache
 
     def dev_stop_all_audio():
-        for ch in ("music", "sound", "voice", "ambience"):
+        for ch in ("music", "sound", "voice", "audio", "ambience", "ring"):
             try:
-                renpy.music.stop(channel=ch)
+                renpy.music.stop(channel=ch, fadeout=0)
             except Exception:
                 pass
 
@@ -106,11 +126,19 @@ screen dev_scene_select():
 
             for name, fn, line in dev_scene_list():
                 button:
-                    action [Function(dev_stop_all_audio), Start(name)]
+                    action [SetVariable("dev_jump_target", name), Start("dev_jump_to_scene")]
                     hbox:
                         spacing 10
                         text dev_scene_titles.get(name, name) style "dev_scene_name"
                         text "[fn]:[line]" style "dev_scene_loc"
+
+            for title in dev_upcoming_scenes:
+                button:
+                    action NullAction()
+                    hbox:
+                        spacing 10
+                        text title style "dev_scene_name" color "#ffffffb0"
+                        text "planned" style "dev_scene_loc"
 
             null height 16
             text _("Options") style "dev_hint"
@@ -131,6 +159,17 @@ screen dev_scene_select():
 
             null height 16
             text _("F2 scene select · F3 overlay · F4 fast-skip · Shift+D Ren'Py dev menu · Shift+O console") style "dev_hint"
+
+
+# Scene Select lands here first. Ren'Py restores the main menu's audio when a
+# game starts, so stopping audio from the menu itself doesn't stick (the
+# main-menu song used to leak into scenes). Clearing every channel here, inside
+# the game, does; then each scene's own music guard sets the right track.
+default dev_jump_target = None
+
+label dev_jump_to_scene:
+    $ dev_stop_all_audio()
+    $ renpy.jump(dev_jump_target or "start")
 
 
 ## Always-on hotkeys + overlay ################################################

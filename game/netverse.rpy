@@ -18,6 +18,8 @@
 ## character sprite graded like a cheap webcam at night (dark, cool, soft),
 ## monitor light on the face, animated sensor grain and a vignette.
 
+# Netverse is a different app, so it keeps its own monospace font.
+define NV_FONT = "fonts/DejaVuSansMono-Bold.ttf"
 define NV_TILE_W = 476
 define NV_TILE_H = 326
 
@@ -79,9 +81,9 @@ init -2 python:
     def netverse_ring(name):
         _nv_hide_textbox()
         store.nv_peer = name
-        renpy.music.play("audio/nv_ring.wav", channel="sound", loop=True)
+        renpy.music.play("audio/nv_ring.wav", channel="ring", loop=True)
         renpy.call_screen("netverse_incoming", name)
-        renpy.music.stop(channel="sound")
+        renpy.music.stop(channel="ring")
         # Picking up: Moegle goes away, the call window opens.
         if getattr(store, "moegle_active", False):
             store.moegle_active = False
@@ -117,6 +119,9 @@ init -2 python:
 
     def netverse_hangup():
         _nv_hide_textbox()
+        # Closing the laptop cuts the call audio (ringtone, Emi's chime).
+        renpy.music.stop(channel="ring")
+        renpy.music.stop(channel="audio", fadeout=1.5)
         store.nv_open = False
         store.quick_menu = True
         renpy.hide_screen("netverse_call")
@@ -297,7 +302,7 @@ transform nv_zzz:
 ## Styles #####################################################################
 
 style nv_px is default:
-    font MOEGLE_FONT
+    font NV_FONT
     size 11
     color "#cfe0ff"
     antialias False

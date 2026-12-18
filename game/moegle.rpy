@@ -24,7 +24,11 @@
 ## The whole chat log lives in the store, so saving, loading and rollback
 ## all work mid-conversation.
 
-define MOEGLE_FONT = "fonts/DejaVuSansMono-Bold.ttf"
+# Courier New Bold, like Pesterchum. NOTE: Courier New is a Microsoft font;
+# its licence doesn't cover bundling it in a distributed game. Fine for
+# development/demos; for a public release licence it or swap in a free
+# look-alike such as Courier Prime (OFL).
+define MOEGLE_FONT = "fonts/CourierNew-Bold.ttf"
 define MOEGLE_TYPE_CPS = 22          # Jack's typing speed in the input box
 define MOEGLE_PING = "audio/dialogueclick.mp3"
 
@@ -194,7 +198,9 @@ init -2 python:
     def moegle_me(text):
         moegle_hide_textbox()
         store.moegle_draft = text
-        renpy.restart_interaction()
+        # The log shrinks to make room for a long message; keep it pinned
+        # to the newest line.
+        moegle_scroll_bottom()
         renpy.pause(len(text) / float(MOEGLE_TYPE_CPS) + 0.45)
         store.moegle_sending = True
         renpy.pause(0.12, hard=True)
@@ -240,6 +246,20 @@ init -2 python:
             store.moegle_recent = store.moegle_recent[:-1] + [(st, "connection lost")]
         _moegle_add("error", text)
         renpy.call_screen("moegle_error", text)
+
+    MOEGLE_FIELD_W = 368     # input box width
+    MOEGLE_FIELD_PAD = 6     # input box inner padding (x)
+    MOEGLE_FIELD_MIN_H = 24  # one-line input box height
+    MOEGLE_LOG_H = 470       # chat log height when the input box is one line
+
+    def moegle_field_height(draft):
+        """Height the input box needs so a long message wraps inside it
+        instead of spilling over its border."""
+        if not draft:
+            return MOEGLE_FIELD_MIN_H
+        t = Text(draft, style="moegle_log_text", substitute=False)
+        w, h = t.size(width=MOEGLE_FIELD_W - 2 * MOEGLE_FIELD_PAD, height=400)
+        return max(MOEGLE_FIELD_MIN_H, int(h) + 10)
 
     moegle_yadj = ui.adjustment()
 
@@ -396,7 +416,8 @@ screen moegle_main_window():
                         hbox:
                             spacing 5
                             add "gui/moegle/mood_[m].png" yalign 0.5
-                            text m.upper() + (" ✓" if moegle_mood == m else "") style "moegle_px" yalign 0.5
+                            # Courier New has no ✓, so borrow it from Ren'Py's bundled DejaVu.
+                            text m.upper() + (" {font=DejaVuSans-Bold.ttf}✓{/font}" if moegle_mood == m else "") style "moegle_px" yalign 0.5
 
             frame:
                 background Solid("#121212")
@@ -410,6 +431,8 @@ screen moegle_main_window():
 
 screen moegle_chat_window():
     style_prefix "moegle"
+
+    $ _field_h = moegle_field_height(moegle_draft)
 
     frame:
         background Frame("gui/moegle/win.png", 6, 6)
@@ -451,7 +474,8 @@ screen moegle_chat_window():
             # Chat log
             frame:
                 background Frame("gui/moegle/log.png", 5, 5)
-                xfill True ysize 470
+                # The log gives up exactly the height the input box grows by.
+                xfill True ysize (MOEGLE_LOG_H - (_field_h - MOEGLE_FIELD_MIN_H))
                 padding (10, 8)
 
                 viewport:
@@ -473,22 +497,23 @@ screen moegle_chat_window():
 
             null height 6
 
-            # Input row
+            # Input row: the box grows upward for long messages, the buttons
+            # stay on its bottom line.
             hbox:
                 spacing 6
                 frame:
                     background Frame("gui/moegle/btn.png", 3, 3)
-                    xysize (30, 24)
+                    xysize (30, 24) yalign 1.0
                     add "gui/moegle/mood_sleepy.png" align (0.5, 0.5)
                 frame:
                     background Frame("gui/moegle/field.png", 2, 2)
-                    xsize 368 ysize 24
-                    padding (6, 4)
+                    xsize MOEGLE_FIELD_W ysize _field_h
+                    padding (MOEGLE_FIELD_PAD, 4)
                     if moegle_draft:
                         text moegle_draft style "moegle_log_text" slow_cps MOEGLE_TYPE_CPS substitute False yalign 0.5
                 frame:
                     background Frame("gui/moegle/btn_hover.png" if moegle_sending else "gui/moegle/btn.png", 3, 3)
-                    xysize (54, 24)
+                    xysize (54, 24) yalign 1.0
                     text "==>" style "moegle_px" size 12 align (0.5, 0.5)
 
 
